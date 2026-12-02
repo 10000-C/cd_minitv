@@ -16,6 +16,18 @@ export VITE_BRAND_HERO_IMAGE_URL="${BLUSHDEER_HERO_URL:-}" VITE_BRAND_QR_IMAGE_U
 for app in web h5 admin; do
   target=$out/site; prefix=/
   if [[ $app != web ]]; then target+=/$app; prefix=/$app/; fi
-  npm --prefix "$app" run build -- --base "$prefix" --outDir "$target" --emptyOutDir
+  if command -v cygpath >/dev/null; then target=$(cygpath -m "$target"); fi
+  MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' MSYS2_ENV_CONV_EXCL=VITE_ADMIN_ROUTER_BASE npm --prefix "$app" run build -- "--base=$prefix" --outDir "$target" --emptyOutDir
 done
+node --input-type=module - "$out/site" <<'JS'
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+const root = '.audit/tv-product-dist/site';
+for (const file of ['index.html','privacy.html','h5/index.html','admin/index.html']) {
+  const html = readFileSync(join(root,file),'utf8');
+  const assets = [...html.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:js|css|svg|png))"/g)].map(match => match[1]);
+  if (!assets.some(url => url.endsWith('.js'))) throw Error(`Missing JS in ${file}`);
+  for (const url of assets) if (!existsSync(join(root,url))) throw Error(`Missing ${url} referenced by ${file}`);
+}
+JS
 git rev-parse HEAD > "$out/revision"
