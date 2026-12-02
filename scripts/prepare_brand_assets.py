@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 
 def transparent_mark(source: Path, color: tuple[int, int, int]) -> Image.Image:
@@ -33,6 +33,26 @@ def square(image: Image.Image, size: int) -> Image.Image:
     return canvas
 
 
+def compact_icon(head: Image.Image, size: int, color: tuple[int, int, int]) -> Image.Image:
+    scale = 8 if size <= 32 else 4
+    edge = size * scale
+    mark = trim(head)
+    ratio = edge * 0.82 / max(mark.size)
+    mark = mark.resize((round(mark.width * ratio), round(mark.height * ratio)), Image.Resampling.LANCZOS)
+    mask = Image.new("L", (edge, edge))
+    mask.paste(mark.getchannel("A"), ((edge - mark.width) // 2, (edge - mark.height) // 2))
+    mask = mask.point(lambda alpha: 255 if alpha >= 160 else 0)
+    radius = max(2, round(edge * 0.008))
+    mask = mask.filter(ImageFilter.MaxFilter(radius * 2 + 1))
+    canvas = Image.new("RGBA", (edge, edge))
+    background = tuple(round(channel * 0.8) for channel in color)
+    ImageDraw.Draw(canvas).rounded_rectangle((0, 0, edge - 1, edge - 1), radius=round(edge * 0.22), fill=(*background, 255))
+    foreground = Image.new("RGBA", canvas.size, "white")
+    foreground.putalpha(mask)
+    canvas.alpha_composite(foreground)
+    return canvas.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--logo", type=Path, required=True)
@@ -46,12 +66,14 @@ def main() -> None:
     symbol = trim(logo.crop((0, 0, logo.width, round(logo.height * 0.635))))
     wordmark = trim(transparent_mark(args.wordmark, color))
     wordmark.thumbnail((1200, 300), Image.Resampling.LANCZOS)
-    head = trim(symbol.crop((0, 0, symbol.width, round(symbol.height * 0.56))))
+    head = trim(symbol.crop((round(symbol.width * 0.20), 0, symbol.width, round(symbol.height * 0.47))))
     exports = {
         "logo.png": square(symbol, 512),
         "wordmark.png": wordmark,
-        "favicon-32.png": square(head, 32),
-        "apple-touch-icon.png": square(symbol, 180),
+        "icon.png": compact_icon(head, 512, color),
+        "favicon-16.png": compact_icon(head, 16, color),
+        "favicon-32.png": compact_icon(head, 32, color),
+        "apple-touch-icon.png": compact_icon(head, 180, color),
     }
     root = Path(__file__).resolve().parents[1]
     for app in ("web", "h5", "admin"):

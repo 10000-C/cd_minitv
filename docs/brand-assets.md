@@ -40,7 +40,7 @@ The color setting drives primary icons, selected states, button gradients, shado
 
 ## Current blushdeer artwork
 
-The supplied masters are `assets/brand/blushdeer logo.png` and `assets/brand/text.png`. Their checkerboard is opaque image content, not alpha. They are preserved unchanged. `scripts/prepare_brand_assets.py` extracts the rose-colored artwork from its neutral background, removes excess margins, and exports a transparent symbol, wordmark and browser icons into each app's `public/brand/` directory. Background extraction is tailored to these rose-colored masters; future logos should preferably supply real transparency.
+The supplied masters are `assets/brand/blushdeer logo.png` and `assets/brand/text.png`. Their checkerboard is opaque image content, not alpha. They are preserved unchanged. `scripts/prepare_brand_assets.py` extracts the rose-colored artwork from its neutral background, removes excess margins, and exports a transparent symbol, wordmark and browser icons into each app's `public/brand/` directory. Background extraction is tailored to these rose-colored masters; future logos should preferably supply real transparency. The full transparent deer is retained as `logo.png`. Compact headers use `icon.png`, a source-derived deer-head crop with thicker white strokes on a contrasting rose tile. Favicons at 16 and 32 pixels and the home-screen icon use the same compact treatment so the full-body outline is not lost at small sizes.
 
 To regenerate with Pillow installed:
 
