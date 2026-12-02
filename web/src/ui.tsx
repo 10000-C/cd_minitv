@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { brand } from "./brand";
 
 export function formatPlays(value: number) {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
@@ -18,7 +19,7 @@ export function PosterImage({ src, alt }: { src: string; alt: string }) {
   if (!src || failed) {
     return (
       <span className="poster-fallback" aria-hidden="true">
-        <img className="brand-mark" src="/brand/placeholder.svg" alt="" />
+        <img className="brand-mark" src={brand.logoUrl} alt="" />
       </span>
     );
   }

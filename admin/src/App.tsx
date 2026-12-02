@@ -27,6 +27,7 @@ import {
 import { api, clearToken, forceReauth, getToken, isDeadCredential } from "./api";
 import { MeContext, ROLE_LABELS, type Me } from "./me";
 import Login from "./pages/Login";
+import { brand } from "./brand";
 import Dramas from "./pages/Dramas";
 import DramaEdit from "./pages/DramaEdit";
 import Reviews from "./pages/Reviews";
@@ -289,9 +290,11 @@ export default function App() {
     <>
       {!(isDesktop && siderCollapsed) && (
         <div
-          style={{ color: "#E53B3E", fontSize: 18, fontWeight: 700, padding: "20px 16px 8px" }}
+          style={{ color: brand.color, fontSize: 18, fontWeight: 700, padding: "20px 16px 8px" }}
         >
-          {me?.role === "partner" ? "合作方后台" : "运营后台"}
+          <img src={brand.logoUrl} alt="" width={24} height={24} style={{ objectFit: "contain", marginRight: 8 }} />
+          {brand.wordmarkUrl ? <img src={brand.wordmarkUrl} alt={brand.name} width={110} height={24} style={{ objectFit: "contain", verticalAlign: "middle" }} /> : brand.name}
+          <div style={{ fontSize: 12, marginTop: 6 }}>{me?.role === "partner" ? "合作方后台" : "运营后台"}</div>
         </div>
       )}
       <Menu
@@ -376,7 +379,7 @@ export default function App() {
                     style={{ paddingInline: 8, height: 40 }}
                   >
                     <Space size={8}>
-                      <Avatar size={26} style={{ background: "#E53B3E", fontSize: 13 }}>
+                      <Avatar size={26} style={{ background: brand.color, fontSize: 13 }}>
                         {(me.display_name || me.username).slice(0, 1)}
                       </Avatar>
                       <Typography.Text ellipsis style={{ maxWidth: isNarrow ? 88 : 160 }}>

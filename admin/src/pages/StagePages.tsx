@@ -49,6 +49,7 @@ import {
 import { ApiError, api, errorText } from "../api";
 import { useConfirm } from "../confirm";
 import { useIsAdmin } from "../me";
+import { brand } from "../brand";
 
 function useLoad<T>(path: string, fallback: T) {
   const [data, setData] = useState<T>(fallback);
@@ -346,8 +347,8 @@ export function DashboardPage() {
       value: int(data.plays),
       hint: delta(data.plays, previous.plays),
       icon: <PlayCircleOutlined />,
-      color: "#e53b3e",
-      bg: "#fff1f0",
+      color: brand.color,
+      bg: brand.colorSoft,
     },
     {
       title: "完播次数",
@@ -553,7 +554,7 @@ export function DashboardPage() {
                   background: "#fff",
                 }}
               >
-                <MiniBars rows={trend} pick={(row) => row.plays} color="#E53B3E" format={(val) => `${val} 次`} />
+                <MiniBars rows={trend} pick={(row) => row.plays} color={brand.color} format={(val) => `${val} 次`} />
               </Card>
             </Col>
             <Col xs={24} md={12}>
@@ -699,7 +700,7 @@ export function DashboardPage() {
                       width: 64,
                       render: (_, __, index) => {
                         const rankStyles = [
-                          { bg: "#fff1f0", color: "#e53b3e" },
+                          { bg: brand.colorSoft, color: brand.color },
                           { bg: "#fff9f0", color: "#f79009" },
                           { bg: "#eff8ff", color: "#1677ff" },
                         ];
@@ -2055,7 +2056,7 @@ function FinanceOrderDrawer({ order, onClose }: { order: FinanceOrder; onClose: 
 
         <Card size="small" title="用户信息" variant="borderless" style={{ border: "1px solid #eaecf0", borderRadius: 12 }}>
           <Space size={12} align="start" style={{ width: "100%", marginBottom: 12 }}>
-            <Avatar size={44} src={account?.avatar_url || undefined} style={{ background: "#E53B3E" }}>
+            <Avatar size={44} src={account?.avatar_url || undefined} style={{ background: brand.color }}>
               {(account?.display_name || account?.email || String(order.user_id)).slice(0, 1).toUpperCase()}
             </Avatar>
             <div style={{ lineHeight: 1.4 }}>

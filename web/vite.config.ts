@@ -1,11 +1,12 @@
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import { brandingHtml } from "../shared/branding-html";
 
 const page = (name: string) => fileURLToPath(new URL(`./${name}`, import.meta.url));
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), brandingHtml("/brand/placeholder.svg", loadEnv)],
   build: {
     rollupOptions: {
       // Two pages: the React site plus a standalone legal page served at /privacy.html.

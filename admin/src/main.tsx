@@ -5,12 +5,24 @@ import { ConfigProvider } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import "./index.css";
 import App from "./App";
+import { brand } from "./brand";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ConfigProvider
       locale={zhCN}
-      theme={{ token: { colorPrimary: "#E53B3E", borderRadius: 8 } }}
+      theme={{
+        token: {
+          colorPrimary: brand.colorStrong,
+          colorLink: brand.colorStrong,
+          colorLinkHover: brand.color,
+          colorLinkActive: brand.colorMuted,
+          borderRadius: 8,
+        },
+        components: {
+          Menu: { itemSelectedBg: brand.colorSoft, itemSelectedColor: brand.colorStrong, itemActiveBg: brand.colorSoft },
+        },
+      }}
     >
       <BrowserRouter>
         <App />

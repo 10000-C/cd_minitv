@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Tooltip } from "antd";
 import { HolderOutlined, LockOutlined } from "@ant-design/icons";
+import { brand } from "../brand";
 
 /** 首页运营 / 首页分组 / 组内剧 三处拖拽共用一套视觉语言。 */
-export const RED = "#e24b4a";
-export const RED_SOFT = "#fdf3f2";
+export const RED = brand.color;
+export const RED_SOFT = brand.colorSoft;
 export const GRAY = "#8d8680";
 export const LINE = "#ecebea";
 
@@ -18,7 +19,7 @@ export function reorder<T>(items: T[], from: number, to: number) {
 }
 
 export function rowStyle(visual: DragVisual): React.CSSProperties {
-  const border = visual.dropping ? RED : visual.active ? "#f0b3b1" : LINE;
+  const border = visual.dropping ? RED : visual.active ? brand.colorBorder : LINE;
   const background = visual.dropping ? RED_SOFT : visual.active ? "#fffafa" : "#fff";
   return {
     display: "grid",

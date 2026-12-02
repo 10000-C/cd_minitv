@@ -27,6 +27,7 @@ import {
   SearchOutlined,
 } from "@ant-design/icons";
 import { api, errorText } from "../api";
+import { brand } from "../brand";
 import { DragRow, Handle, reorder, type DragVisual } from "./dragSort";
 
 const LIMIT_FALLBACK = 100;
@@ -337,8 +338,8 @@ export default function GroupsPage() {
                             width: 22,
                             height: 22,
                             borderRadius: 6,
-                            background: index < 3 ? "#fff1f0" : "#f2f4f7",
-                            color: index < 3 ? "#e53b3e" : "#475467",
+                            background: index < 3 ? brand.colorSoft : "#f2f4f7",
+                            color: index < 3 ? brand.color : "#475467",
                             fontSize: 12,
                             fontWeight: 600,
                           }}
@@ -676,8 +677,8 @@ export function GroupDetailPage() {
                             width: 22,
                             height: 22,
                             borderRadius: 6,
-                            background: index < 3 ? "#fff1f0" : "#f2f4f7",
-                            color: index < 3 ? "#e53b3e" : "#475467",
+                            background: index < 3 ? brand.colorSoft : "#f2f4f7",
+                            color: index < 3 ? brand.color : "#475467",
                             fontSize: 12,
                             fontWeight: 600,
                           }}

@@ -37,6 +37,7 @@ import { Sheet } from "../ui/Sheet";
 import { PremiumSheet } from "../ui/PremiumSheet";
 import { OrdersSheet } from "../ui/OrdersSheet";
 import { toast } from "../ui/toast";
+import { brand } from "../brand";
 
 type MeTab = "history" | "favorites" | "likes";
 type SheetId = "edit" | "ledger" | "messages" | "settings" | "premium" | "orders" | "signout";
@@ -986,8 +987,14 @@ function SettingsSheet({
         <div className="me-set-list">
           <div className="me-set-item">
             <span className="me-set-label">{t(locale, "me_set_version")}</span>
-            <span className="me-set-value">Web App</span>
+            <span className="me-set-value">{brand.name} · Web App</span>
           </div>
+          {brand.contactHref && (
+            <a className="me-set-item" href={brand.contactHref}>
+              <span className="me-set-label">{locale === "zh" ? "联系我们" : "Contact"}</span>
+              <span className="me-set-value">{brand.contactEmail}</span>
+            </a>
+          )}
         </div>
       </section>
 

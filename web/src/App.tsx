@@ -6,6 +6,7 @@ import PreviewPage from "./preview";
 import { parseRoute, Route, scrollToRoute } from "./routes";
 import { PosterImage, formatPlays } from "./ui";
 import WatchPage from "./watch";
+import { brand } from "./brand";
 
 type FeatureIcon = "swipe" | "coins" | "diamond";
 
@@ -180,7 +181,7 @@ function HomePage() {
           </div>
           <div className="hero-art">
             <div className="phone">
-              <img src="/preview-placeholder.svg" alt="App preview placeholder, awaiting new brand artwork" />
+              <img src={brand.heroImageUrl} alt={`${brand.name} app preview`} />
             </div>
             {rating && <div className="chip chip-top">★ {rating.value} rating</div>}
             {downloads && <div className="chip chip-bottom">{downloads.value} downloads</div>}
@@ -382,7 +383,7 @@ function HomePage() {
                           ? "btn btn-primary btn-block plan-cta"
                           : "btn btn-ghost btn-block plan-cta"
                       }
-                      href="https://h5.minitv.us"
+                      href={WEB_APP_URL}
                     >
                       Subscribe on the web
                     </a>
@@ -418,15 +419,17 @@ function HomePage() {
               <span className="eyebrow">Download</span>
               <h2>Watch on your phone</h2>
               <p>
-                App download links will be added after branding is configured. For now,
-                free previews and the web app work right here in your browser.
+                {brand.androidApkUrl || brand.iosAppUrl || brand.googlePlayUrl
+                  ? "Get the app using the links below, or keep watching in your browser."
+                  : "App download links will be added after branding is configured. For now, free previews and the web app work right here in your browser."}
               </p>
               <div className="store-buttons">
                 <button
                   className="store-btn store-btn-apk"
                   type="button"
-                  disabled
-                  title="A new app download has not been configured"
+                  disabled={!brand.androidApkUrl}
+                  onClick={() => { if (brand.androidApkUrl) window.location.assign(brand.androidApkUrl); }}
+                  title={brand.androidApkUrl ? "Download the Android app" : "A new app download has not been configured"}
                 >
                   <svg className="icon-stroke" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3.6v10.4" />
@@ -435,7 +438,7 @@ function HomePage() {
                   </svg>
                   <span>
                     <small>Android</small>
-                    <strong>Download not configured</strong>
+                    <strong>{brand.androidApkUrl ? "Download APK" : "Download not configured"}</strong>
                   </span>
                 </button>
                 <a
@@ -456,23 +459,23 @@ function HomePage() {
                 </a>
               </div>
               <p className="apk-hint">
-                New app download details will be added after branding is configured.
+                {brand.androidApkUrl ? "The first install may ask you to allow app installs from your browser." : "New app download details will be added after branding is configured."}
               </p>
               <div className="store-buttons store-buttons-soon">
                 <button
                   type="button"
                   className="store-btn"
                   onClick={() =>
-                    showStoreNotice(
-                      "The iOS app is coming soon — watch online in your browser for now.",
-                    )
+                    brand.iosAppUrl
+                      ? window.open(brand.iosAppUrl, "_blank", "noopener,noreferrer")
+                      : showStoreNotice("The iOS app is coming soon — watch online in your browser for now.")
                   }
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                   </svg>
                   <span>
-                    <small>Coming soon</small>
+                    <small>{brand.iosAppUrl ? "Download on" : "Coming soon"}</small>
                     <strong>App Store</strong>
                   </span>
                 </button>
@@ -480,16 +483,16 @@ function HomePage() {
                   type="button"
                   className="store-btn"
                   onClick={() =>
-                    showStoreNotice(
-                      "Google Play is not configured yet. Watch online in your browser for now.",
-                    )
+                    brand.googlePlayUrl
+                      ? window.open(brand.googlePlayUrl, "_blank", "noopener,noreferrer")
+                      : showStoreNotice("Google Play is not configured yet. Watch online in your browser for now.")
                   }
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3.61 1.81 13.79 12 3.61 22.19a1 1 0 0 1-.61-.92V2.73a1 1 0 0 1 .61-.92zM14.5 12.7l2.3 2.3-10.94 6.34 8.64-8.64zm3.2-3.2 2.8 1.63a1 1 0 0 1 0 1.73l-2.8 1.63-2.5-2.49 2.5-2.5zM5.95 3.06l10.94 6.33-2.3 2.3-8.64-8.63z" />
                   </svg>
                   <span>
-                    <small>Coming soon</small>
+                    <small>{brand.googlePlayUrl ? "Get it on" : "Coming soon"}</small>
                     <strong>Google Play</strong>
                   </span>
                 </button>
@@ -502,9 +505,9 @@ function HomePage() {
             </div>
             <div className="qr-block">
               <div className="qr-tile">
-                <img src="/brand/placeholder.svg" alt="QR code pending configuration" />
+                <img src={brand.qrImageUrl || brand.logoUrl} alt={brand.qrImageUrl ? `QR code for ${brand.name}` : "QR code pending configuration"} />
               </div>
-              <p className="qr-caption">New QR code pending</p>
+              <p className="qr-caption">{brand.qrImageUrl ? "Scan to watch on the web" : "New QR code pending"}</p>
             </div>
           </div>
         </div>

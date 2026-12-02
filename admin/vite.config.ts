@@ -1,5 +1,6 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import { brandingHtml } from "../shared/branding-html";
 
 export default defineConfig(({ command }) => ({
   // admin.minitv.us rewrites only "/" to the R2 object /admin/index.html.
@@ -7,7 +8,7 @@ export default defineConfig(({ command }) => ({
   // Dev stays at "/" so http://127.0.0.1:5173/dramas works; Vite otherwise
   // rejects any path outside the public base and prints the error the user hit.
   base: command === "build" ? "/admin/" : "/",
-  plugins: [react()],
+  plugins: [react(), brandingHtml("favicon.svg", loadEnv)],
   server: {
     port: 5173,
     proxy: {

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { brand } from "./brand";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { LoginSheet } from "./auth/LoginSheet";
 import { loadLocale, saveLocale, t, type Locale } from "./copy";
@@ -73,7 +74,8 @@ function AppShell() {
         <header className="topbar">
           {searching ? null : tab === "home" ? (
             <div className="brand" role="heading" aria-level={1}>
-              <span className="brand-rest">Short dramas</span>
+              <img src={brand.logoUrl} alt="" width={28} height={28} style={{ objectFit: "contain", marginRight: 8 }} />
+              {brand.wordmarkUrl ? <img src={brand.wordmarkUrl} alt={brand.name} width={132} height={28} style={{ objectFit: "contain" }} /> : <span className="brand-rest">{brand.name}</span>}
             </div>
           ) : (
             <h1>{t(locale, TABS.find((item) => item.id === tab)!.key)}</h1>

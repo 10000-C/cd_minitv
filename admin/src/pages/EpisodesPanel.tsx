@@ -29,6 +29,7 @@ import {
 } from "@ant-design/icons";
 import { api, errorText } from "../api";
 import { useCanWriteContent } from "../me";
+import { brand } from "../brand";
 import {
   MAX_UPLOAD_BYTES,
   directUpload,
@@ -577,7 +578,7 @@ function EpisodeEditorModal({
   return (
     <ConfigProvider
       theme={{
-        token: { colorPrimary: "#E53B3E", borderRadius: 8 },
+        token: { colorPrimary: brand.colorStrong, borderRadius: 8 },
         components: {
           Input: {
             activeBorderColor: "#1f1f1f",

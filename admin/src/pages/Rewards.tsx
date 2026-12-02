@@ -47,6 +47,7 @@ import {
   UserAddOutlined,
 } from "@ant-design/icons";
 import { api, errorText } from "../api";
+import { brand } from "../brand";
 
 /**
  * 金币与任务配置：维护 7 天签到梯度、注册奖励、绑定邮箱、绑定 Facebook、每日广告奖励。
@@ -92,7 +93,7 @@ type Overview = {
 };
 
 const MAX_AMOUNT = 1_000_000;
-const BRAND_RED = "#e24b4a";
+const BRAND_RED = brand.color;
 
 const sameAmounts = (a: number[], b: number[]) =>
   a.length === b.length && a.every((v, i) => v === b[i]);
@@ -155,8 +156,8 @@ const TASK_META: Record<
     category: "daily",
     categoryLabel: "日常互动",
     icon: <HeartOutlined />,
-    color: "#e24b4a",
-    bg: "#fff1f0",
+    color: brand.color,
+    bg: brand.colorSoft,
     hint: "当天给 5 部不同的剧点赞即可领取，每天限领 1 次",
   },
   favorite_5: {
@@ -747,12 +748,12 @@ export default function Rewards() {
                   width: 44,
                   height: 44,
                   borderRadius: 12,
-                  background: "linear-gradient(135deg, #fff1f0 0%, #ffccc7 100%)",
+                  background: `linear-gradient(135deg, ${brand.colorSoft} 0%, ${brand.colorBorder} 100%)`,
                   display: "grid",
                   placeItems: "center",
                   color: BRAND_RED,
                   fontSize: 22,
-                  boxShadow: "0 2px 6px rgba(226, 75, 74, 0.15)",
+                  boxShadow: `0 2px 6px rgba(${brand.colorRgb}, 0.15)`,
                 }}
               >
                 <GiftOutlined />
@@ -808,7 +809,7 @@ export default function Rewards() {
                         style={{
                           background: BRAND_RED,
                           borderColor: BRAND_RED,
-                          boxShadow: "0 2px 8px rgba(226,75,74,0.3)",
+                          boxShadow: `0 2px 8px rgba(${brand.colorRgb},0.3)`,
                         }}
                       >
                         批量保存全部 ({dirtyItems.length})
@@ -1021,7 +1022,7 @@ export default function Rewards() {
                       boxShadow: isDay7
                         ? "0 2px 10px rgba(250, 173, 20, 0.18)"
                         : isItemDiff
-                        ? "0 2px 8px rgba(226, 75, 74, 0.12)"
+                        ? `0 2px 8px rgba(${brand.colorRgb}, 0.12)`
                         : "0 1px 3px rgba(0,0,0,0.02)",
                       display: "flex",
                       flexDirection: "column",
@@ -1192,7 +1193,7 @@ export default function Rewards() {
                           ? {
                               background: BRAND_RED,
                               borderColor: BRAND_RED,
-                              boxShadow: "0 2px 6px rgba(226,75,74,0.25)",
+                              boxShadow: `0 2px 6px rgba(${brand.colorRgb},0.25)`,
                             }
                           : undefined
                       }

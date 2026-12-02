@@ -1,9 +1,11 @@
+import { brand } from "./brand";
+
 /** Full web app (the H5 build on its own domain). Anything that leaves the
  * marketing site goes through this constant so the URL is never typed twice. */
-export const WEB_APP_URL = "https://h5.minitv.us";
+export const WEB_APP_URL = brand.h5Url;
 
 /** Operator console. Linked from the footer so the public nav stays clean. */
-export const ADMIN_URL = "https://admin.minitv.us";
+export const ADMIN_URL = brand.adminUrl;
 
 type NavItem = { label: string; href: string; external?: boolean };
 
@@ -22,8 +24,8 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-inner">
         <a className="brand" href="#home">
-          <img className="brand-mark" src="/brand/placeholder.svg" alt="" aria-hidden="true" />
-          Short dramas
+          <img className="brand-mark" src={brand.logoUrl} alt="" aria-hidden="true" />
+          {brand.wordmarkUrl ? <img className="brand-wordmark" src={brand.wordmarkUrl} alt={brand.name} /> : brand.name}
         </a>
         <nav className="site-nav" aria-label="Main">
           {nav.map((item) => (
@@ -57,8 +59,8 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <a className="brand" href="#home">
-              <img className="brand-mark" src="/brand/placeholder.svg" alt="" aria-hidden="true" />
-              Short dramas
+              <img className="brand-mark" src={brand.logoUrl} alt="" aria-hidden="true" />
+              {brand.wordmarkUrl ? <img className="brand-wordmark" src={brand.wordmarkUrl} alt={brand.name} /> : brand.name}
             </a>
             <p>Vertical short dramas, built for the phone. Watch free episodes on the web, unlock everything in the app.</p>
           </div>
@@ -75,7 +77,7 @@ export function SiteFooter() {
           <div className="footer-col">
             <h4>Company</h4>
             <a href="#about">About</a>
-            <a href="#home">Contact</a>
+            {brand.contactHref && <a href={brand.contactHref}>Contact</a>}
           </div>
           <div className="footer-col">
             <h4>Legal</h4>
@@ -89,7 +91,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Short dramas. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {brand.name}. All rights reserved.</span>
           <div className="footer-bottom-meta">
             <span>Prices shown in USD. Subscriptions are billed in the app.</span>
             <a
@@ -97,7 +99,7 @@ export function SiteFooter() {
               href={ADMIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              title="Short dramas admin console"
+              title={`${brand.name} admin console`}
             >
               Admin
               <span aria-hidden="true">↗</span>

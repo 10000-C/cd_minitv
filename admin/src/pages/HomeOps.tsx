@@ -23,6 +23,7 @@ import {
   SearchOutlined,
 } from "@ant-design/icons";
 import { api, errorText } from "../api";
+import { brand } from "../brand";
 import { DragRow, GRAY, Handle, LINE, RED, RED_SOFT, reorder, type DragVisual } from "./dragSort";
 
 type FloorStyle = "poster3" | "rank" | "grid2";
@@ -651,7 +652,7 @@ export function HomeOpsPage() {
         footer={null}
         width={620}
       >
-        <style>{".bp-card:hover{border-color:#e24b4a;box-shadow:0 2px 10px rgba(226,75,74,.16)}.bp-card:active{transform:scale(.97)}"}</style>
+        <style>{".bp-card:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(var(--brand-rgb),.16)}.bp-card:active{transform:scale(.97)}"}</style>
         <Input
           allowClear
           prefix={<SearchOutlined style={{ color: GRAY }} />}
@@ -842,7 +843,7 @@ function BannerCard({
       style={{
         width: 176,
         flex: "0 0 auto",
-        border: `1px solid ${dropping ? RED : dragging ? "#f0b3b1" : LINE}`,
+        border: `1px solid ${dropping ? RED : dragging ? brand.colorBorder : LINE}`,
         borderRadius: 10,
         overflow: "hidden",
         background: "#fff",
@@ -1131,7 +1132,7 @@ function PhonePreview({
             >
               ▶
             </span>
-            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>品牌待配置</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>{brand.name}</span>
             <div
               style={{
                 flex: 1,
@@ -1281,7 +1282,7 @@ function PhonePreview({
                 >
                   ▶
                 </span>
-                <span style={{ color: "#fff", fontWeight: 600 }}>品牌待配置</span>
+                <span style={{ color: "#fff", fontWeight: 600 }}>{brand.name}</span>
                 <span style={{ color: GRAY }}>独家</span>
               </div>
             ) : null}
@@ -1297,9 +1298,9 @@ function PhonePreview({
                       width: "100%",
                       overflow: "hidden",
                       border:
-                        activeFloor === floor.id ? "1px solid rgba(226,75,74,0.55)" : "1px solid transparent",
+                        activeFloor === floor.id ? `1px solid rgba(${brand.colorRgb},0.55)` : "1px solid transparent",
                       borderRadius: 10,
-                      background: activeFloor === floor.id ? "rgba(226,75,74,0.10)" : "transparent",
+                      background: activeFloor === floor.id ? `rgba(${brand.colorRgb},0.10)` : "transparent",
                       color: "#fff",
                       textAlign: "left",
                       padding: "10px 6px 12px",
