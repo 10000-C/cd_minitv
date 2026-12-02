@@ -1,0 +1,23 @@
+{
+  "version": "v2026.12.03.2",
+  "target": "tv-product",
+  "status": "published",
+  "sha": "e86c55d8f7aa2f3897ef57ccb8fb21c8cc083010",
+  "short_sha": "e86c55d8",
+  "command": [
+    "bash",
+    "scripts/deploy_tv_product.sh"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-03T00:32:45+08:00",
+  "finished_at": "2026-12-03T00:33:02+08:00",
+  "operator": {
+    "user": "unknown",
+    "host": "4e5f19c13913",
+    "pid": 1,
+    "agent_session": null,
+    "cwd": "/repo"
+  },
+  "note": "Correct static URL prefixes verified against files. Only unrelated existing PPT deletion is dirty; deploy from commit. TLS pending.",
+  "dirty": true
+}
