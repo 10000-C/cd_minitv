@@ -1,0 +1,4 @@
+scripts/build_tv_product.sh text eol=lf
+scripts/deploy_tv_product.sh text eol=lf
+scripts/tv-product-install.sh text eol=lf
+scripts/blushdeer-locations.conf text eol=lf
