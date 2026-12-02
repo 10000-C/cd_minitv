@@ -1129,9 +1129,9 @@ function PhonePreview({
                 flex: "0 0 auto",
               }}
             >
-              M
+              ▶
             </span>
-            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>MiniTV</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>品牌待配置</span>
             <div
               style={{
                 flex: 1,
@@ -1279,9 +1279,9 @@ function PhonePreview({
                     fontWeight: 700,
                   }}
                 >
-                  M
+                  ▶
                 </span>
-                <span style={{ color: "#fff", fontWeight: 600 }}>MiniTV</span>
+                <span style={{ color: "#fff", fontWeight: 600 }}>品牌待配置</span>
                 <span style={{ color: GRAY }}>独家</span>
               </div>
             ) : null}
