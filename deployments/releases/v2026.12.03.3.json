@@ -1,0 +1,26 @@
+{
+  "version": "v2026.12.03.3",
+  "target": "tv-product",
+  "status": "published",
+  "sha": "e9323654657deef8fe75db2c704fe9fd9839ebee",
+  "short_sha": "e9323654",
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "git show HEAD:scripts/annotate_bunny_env.py | ssh -o BatchMode=yes tv-product python3 -I - /etc/blushdeer/api.env"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-03T01:03:39+08:00",
+  "finished_at": "2026-12-03T01:03:41+08:00",
+  "operator": {
+    "user": "unknown",
+    "host": "23288a7123bb",
+    "pid": 1,
+    "agent_session": null,
+    "cwd": "/repo"
+  },
+  "note": "仅补充 Bunny 配置和注释，不改已有值。无关 PPT 删除不发布；仅从 HEAD 读取脚本。",
+  "dirty": true
+}
