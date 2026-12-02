@@ -1,0 +1,26 @@
+{
+  "version": "v2026.12.03.4",
+  "target": "tv-product",
+  "status": "published",
+  "sha": "68a8911cea72cfb06be7974924c1a72d48deee9e",
+  "short_sha": "68a8911c",
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "git show HEAD:scripts/enable_blushdeer_tls.sh | ssh -o BatchMode=yes tv-product bash -s"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-03T01:37:50+08:00",
+  "finished_at": "2026-12-03T01:37:52+08:00",
+  "operator": {
+    "user": "unknown",
+    "host": "f0304f5e04f6",
+    "pid": 1,
+    "agent_session": null,
+    "cwd": "/repo"
+  },
+  "note": "仅启用源站 TLS 和 www 跳转，收紧私钥权限。无关 PPT 删除不发布；运行 HEAD 中已提交脚本。",
+  "dirty": true
+}
