@@ -8,7 +8,7 @@ import {
   type Plan,
 } from "../api";
 import type { Locale } from "../copy";
-import { t } from "../copy";
+import { dateLocale, t } from "../copy";
 import { Sheet } from "./Sheet";
 import { toast } from "./toast";
 
@@ -17,7 +17,7 @@ type BillingMode = "subscription" | "one_time";
 
 function formatDay(iso: string | null, locale: Locale): string {
   if (!iso) return "—";
-  return new Date(iso).toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
+  return new Date(iso).toLocaleDateString(dateLocale(locale), {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -194,7 +194,7 @@ export function PremiumSheet({
               <div key={plan.code} className={plan.benefits?.best ? "premium-plan best" : "premium-plan"}>
                 {plan.benefits?.best && <span className="premium-badge">{t(locale, "premium_popular")}</span>}
                 <div className="premium-plan-head">
-                  <b>{locale === "zh" ? plan.name_zh || plan.name_en : plan.name_en}</b>
+                  <b>{locale !== "en" ? plan.name_zh || plan.name_en : plan.name_en}</b>
                   <span className="premium-price">
                     ${(plan.price_cents / 100).toFixed(2)}
                     <i>/{unitOf(plan)}</i>

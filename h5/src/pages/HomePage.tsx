@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getJson } from "../api";
 import type { Locale } from "../copy";
-import { t, floorName } from "../copy";
+import { t, floorName, apiLocale } from "../copy";
 import { formatCount } from "../format";
 import { IMG, thumb } from "../img";
 import {
@@ -63,7 +63,7 @@ export function HomePage({ locale, onOpen }: Props) {
     setLoading(true);
     setError(false);
     Promise.all([
-      getJson<ConfigPayload>(`/v1/config?locale=${locale}`),
+      getJson<ConfigPayload>(`/v1/config?locale=${apiLocale(locale)}`),
       getJson<HomePayload>("/v1/home/groups"),
     ])
       .then(([config, home]) => {
@@ -114,7 +114,7 @@ export function HomePage({ locale, onOpen }: Props) {
                 className={active ? "channel-tab on" : "channel-tab"}
                 onClick={() => setTabIndex(index)}
               >
-                <span>{locale === "zh" && item.title_zh ? item.title_zh : item.title_en}</span>
+                <span>{item.code === "discover" ? t(locale, "discover") : floorName(locale !== "en" && item.title_zh ? item.title_zh : item.title_en, locale)}</span>
                 {active && <span className="channel-indicator" />}
               </button>
             );
@@ -214,7 +214,7 @@ function BannerCarousel({ banners, locale, onOpen }: { banners: Banner[]; locale
                 <h2 className="headline">{banner.headline || banner.title || ""}</h2>
                 <span className="banner-play-btn" aria-hidden="true">
                   <IconPlaySmall size={14} />
-                  <span>{locale === "zh" ? "立即观看" : "Watch"}</span>
+                  <span>{t(locale, "watch_now")}</span>
                 </span>
               </div>
             </div>

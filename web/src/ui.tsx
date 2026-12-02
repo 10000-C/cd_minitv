@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { brand } from "./brand";
+import { loadWebsiteLocale } from "./copy";
 
 export function formatPlays(value: number) {
+  const locale = loadWebsiteLocale();
+  if (locale !== "en") return value >= 10000 ? `${Number((value / 10000).toFixed(1))}${locale === "zh-Hant" ? "萬" : "万"}` : String(value);
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
   if (value >= 1_000) return `${(value / 1_000).toFixed(1)}K`;
   return String(value);

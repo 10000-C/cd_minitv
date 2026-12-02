@@ -1,4 +1,13 @@
+import traditional from "./copy-traditional";
+import { readLocale, type Locale } from "../../shared/locale";
+export { LOCALES, apiLocale, dateLocale } from "../../shared/locale";
+export type { Locale } from "../../shared/locale";
+
 const en: Record<string, string> = {
+  contact: "Contact",
+  web_app: "Web App",
+  watch_now: "Watch",
+  discover: "Discover",
   "nav.home": "Home",
   "nav.foryou": "For You",
   "nav.rewards": "Rewards",
@@ -250,6 +259,10 @@ const en: Record<string, string> = {
 };
 
 const zh: Record<string, string> = {
+  contact: "联系我们",
+  web_app: "网页版",
+  watch_now: "立即观看",
+  discover: "发现",
   "nav.home": "首页",
   "nav.foryou": "推荐",
   "nav.rewards": "奖励",
@@ -499,7 +512,7 @@ const zh: Record<string, string> = {
   err_generic: "出了点问题，请重试。",
 };
 
-export type Locale = "en" | "zh";
+const tables: Record<Locale, Record<string, string>> = { en, zh, "zh-Hant": traditional };
 
 /** Ops stores floor names in one language; the English UI should not show CJK. */
 const FLOOR_EN: Record<string, string> = {
@@ -511,13 +524,20 @@ const FLOOR_EN: Record<string, string> = {
   已完结: "Completed",
 };
 
+const FLOOR_HANT: Record<string, string> = {
+  新上架: "新上架", 本周推荐: "本週推薦", 热播: "熱播", 榜单: "排行榜",
+  猜你喜欢: "為你推薦", 已完结: "已完結", 发现: "發現",
+  "Trending Now": "熱門推薦", "Top Ranking": "排行榜", "New Releases": "新上架",
+};
+
 export function floorName(name: string, locale: Locale): string {
+  if (locale === "zh-Hant") return FLOOR_HANT[name] ?? name;
   if (locale === "zh") return name;
   return FLOOR_EN[name] ?? name;
 }
 
 export function t(locale: Locale, key: string, vars: Record<string, string | number> = {}): string {
-  const table = locale === "zh" ? zh : en;
+  const table = tables[locale];
   let text = table[key] ?? en[key] ?? key;
   for (const [name, value] of Object.entries(vars)) {
     text = text.replaceAll(`{${name}}`, String(value));
@@ -528,7 +548,7 @@ export function t(locale: Locale, key: string, vars: Record<string, string | num
 const KEY = "minitv_h5_locale";
 
 export function loadLocale(): Locale {
-  return localStorage.getItem(KEY) === "zh" ? "zh" : "en";
+  return readLocale(localStorage, KEY);
 }
 
 export function saveLocale(locale: Locale) {

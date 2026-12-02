@@ -1,3 +1,4 @@
+import { t } from "./copy";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -308,16 +309,11 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
     return (
       <main className="watch-page">
         <div className="shell">
-          <a className="back-link" href="#preview">
-            ← Back to free preview
-          </a>
+          <a className="back-link" href="#preview">{t("← Back to free preview")}</a>
           <div className="empty-state watch-empty">
-            <p>{error}</p>
-            <p>
-              Paid shows and locked episodes live in the app.{" "}
-              <a className="text-link" href="#download">
-                Download the app →
-              </a>
+            <p>{t(error)}</p>
+            <p>{t("Paid shows and locked episodes live in the app.")}{" "}
+              <a className="text-link" href="#download">{t("Download the app →")}</a>
             </p>
           </div>
         </div>
@@ -329,9 +325,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
     return (
       <main className="watch-page">
         <div className="shell">
-          <a className="back-link" href="#preview">
-            ← Back to free preview
-          </a>
+          <a className="back-link" href="#preview">{t("← Back to free preview")}</a>
           <div className="watch-layout">
             <div className="watch-stage">
               <div className="skeleton watch-stage-skeleton" />
@@ -362,10 +356,8 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
     <main className="watch-page">
       <div className="shell">
         <div className="watch-topbar">
-          <a className="back-link" href="#preview">
-            ← Back to free preview
-          </a>
-          <span className="watch-topbar-note">Free episodes stream on the web · paid episodes unlock in the app</span>
+          <a className="back-link" href="#preview">{t("← Back to free preview")}</a>
+          <span className="watch-topbar-note">{t("Free episodes stream on the web · paid episodes unlock in the app")}</span>
         </div>
 
         <div className="watch-layout">
@@ -384,7 +376,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                       }}
                     >
                       <PlayGlyph />
-                      <span>Tap to play</span>
+                      <span>{t("Tap to play")}</span>
                     </button>
                   )}
                   {!needsTap && qualities.length > 0 && (
@@ -394,14 +386,14 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                         className="watch-quality-btn"
                         aria-haspopup="true"
                         aria-expanded={qualityOpen}
-                        title="Playback quality"
+                        title={t("Playback quality")}
                         onClick={() => setQualityOpen((open) => !open)}
                       >
                         <QualityGlyph />
-                        <span>{selectedOption ? selectedOption.label : activeOption ? `Auto · ${activeOption.label}` : "Auto"}</span>
+                        <span>{selectedOption ? selectedOption.label : activeOption ? `${t("Auto")} · ${activeOption.label}` : t("Auto")}</span>
                       </button>
                       {qualityOpen && (
-                        <div className="watch-quality-menu" role="menu" aria-label="Playback quality">
+                        <div className="watch-quality-menu" role="menu" aria-label={t("Playback quality")}>
                           <button
                             type="button"
                             role="menuitemradio"
@@ -409,8 +401,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                             className={`watch-quality-item${selectedQuality === -1 ? " is-active" : ""}`}
                             data-level="-1"
                             onClick={() => chooseQuality(-1)}
-                          >
-                            Auto{selectedQuality === -1 && activeOption ? ` · ${activeOption.label}` : ""}
+                          >{t("Auto")}{selectedQuality === -1 && activeOption ? ` · ${activeOption.label}` : ""}
                           </button>
                           {qualities.map((option) => (
                             <button
@@ -437,7 +428,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                   {selected.free ? (
                     <button type="button" className="watch-play" onClick={() => play(selected)} disabled={busy}>
                       <PlayGlyph />
-                      <span>{busy ? "Loading…" : `Play EP ${selected.episode_number} free`}</span>
+                      <span>{busy ? t("Loading…") : t("Play EP {number} free", { number: selected.episode_number })}</span>
                     </button>
                   ) : (
                     <span className="watch-cover-lock">
@@ -448,36 +439,28 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
               )}
 
               {notice === "locked" && (
-                <div className="watch-overlay" role="dialog" aria-label="Episode locked">
+                <div className="watch-overlay" role="dialog" aria-label={t("Episode locked")}>
                   <span className="watch-overlay-icon">
                     <LockGlyph />
                   </span>
-                  <h3>Episode {selected.episode_number} is locked</h3>
-                  <p>Unlock every episode and watch the full series in the app.</p>
+                  <h3>{t("Episode ")}{selected.episode_number}{t(" is locked")}</h3>
+                  <p>{t("Unlock every episode and watch the full series in the app.")}</p>
                   <div className="watch-overlay-actions">
-                    <a className="btn btn-primary" href="#download">
-                      Download the app
-                    </a>
+                    <a className="btn btn-primary" href="#download">{t("Download the app")}</a>
                     {firstFree && firstFree.id !== selected.id && (
-                      <button type="button" className="btn btn-ghost" onClick={() => play(firstFree)}>
-                        Watch free episodes
-                      </button>
+                      <button type="button" className="btn btn-ghost" onClick={() => play(firstFree)}>{t("Watch free episodes")}</button>
                     )}
                   </div>
                 </div>
               )}
 
               {notice === "failed" && (
-                <div className="watch-overlay" role="dialog" aria-label="Playback failed">
-                  <h3>Playback hit a snag</h3>
-                  <p>The signed preview link may have expired. Try again, or continue in the app.</p>
+                <div className="watch-overlay" role="dialog" aria-label={t("Playback failed")}>
+                  <h3>{t("Playback hit a snag")}</h3>
+                  <p>{t("The signed preview link may have expired. Try again, or continue in the app.")}</p>
                   <div className="watch-overlay-actions">
-                    <button type="button" className="btn btn-primary" onClick={() => play(selected)}>
-                      Try again
-                    </button>
-                    <a className="btn btn-ghost" href="#download">
-                      Get the app
-                    </a>
+                    <button type="button" className="btn btn-primary" onClick={() => play(selected)}>{t("Try again")}</button>
+                    <a className="btn btn-ghost" href="#download">{t("Get the app")}</a>
                   </div>
                 </div>
               )}
@@ -485,10 +468,10 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
           </section>
 
           <aside className="watch-side">
-            <nav className="watch-breadcrumb" aria-label="Breadcrumb">
-              <a href="#home">Home</a>
+            <nav className="watch-breadcrumb" aria-label={t("Breadcrumb")}>
+              <a href="#home">{t("Home")}</a>
               <span aria-hidden="true">/</span>
-              <a href="#preview">Free Preview</a>
+              <a href="#preview">{t("Free Preview")}</a>
               <span aria-hidden="true">/</span>
               <span className="watch-breadcrumb-current">{drama.title}</span>
             </nav>
@@ -500,16 +483,14 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                   <span className="watch-stat-star" aria-hidden="true">
                     ★
                   </span>
-                  {formatPlays(drama.play_count)} plays
-                </span>
+                  {t("{count} plays", { count: formatPlays(drama.play_count) })}</span>
               )}
               <span className="watch-stat">
-                {drama.free_playable_count} free {drama.free_playable_count === 1 ? "episode" : "episodes"}
+                {t("{count} free episodes", { count: drama.free_playable_count })}
               </span>
             </div>
 
-            <h3 className="watch-plot-title">
-              Plot of EP {selected.episode_number}
+            <h3 className="watch-plot-title">{t("Plot of EP {number}", { number: selected.episode_number })}
               {selected.duration_seconds > 0 && (
                 <span className="watch-plot-duration">{formatDuration(selected.duration_seconds)}</span>
               )}
@@ -526,7 +507,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
               </div>
             )}
 
-            <h3 className="watch-plot-title">Episodes</h3>
+            <h3 className="watch-plot-title">{t("Episodes")}</h3>
             <div className="ep-grid">
               {items.map((episode) => (
                 <button
@@ -538,8 +519,8 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
                   onClick={() => play(episode)}
                   title={
                     episode.free
-                      ? `Play episode ${episode.episode_number} free`
-                      : "Locked — unlock in the app"
+                      ? t("Play episode {number} free", { number: episode.episode_number })
+                      : t("Locked — unlock in the app")
                   }
                 >
                   {episode.episode_number}
@@ -552,27 +533,21 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
               {lockedCount > 0 || appOnlyEpisodes > 0 ? (
                 <>
                   <a className="btn btn-primary btn-block" href="#download">
-                    {lockedCount > 0 ? "Unlock all episodes in the app" : "Watch the full series in the app"}
+                    {lockedCount > 0 ? t("Unlock all episodes in the app") : t("Watch the full series in the app")}
                   </a>
                   <p className="watch-cta-note">
                     {lastFree > 0
-                      ? `Episodes 1–${lastFree} are free here. `
-                      : ""}
-                    Paid episodes unlock with coins or a membership in the app
-                    {appOnlyEpisodes > 0 ? ` — ${appOnlyEpisodes} more ${appOnlyEpisodes === 1 ? "episode is" : "episodes are"} app-only` : ""}.
+                      ? t("Episodes 1–{number} are free here.", { number: lastFree })
+                      : ""}{t("Paid episodes unlock with coins or a membership in the app")}{appOnlyEpisodes > 0 ? ` · ${t("{count} more episodes are app-only", { count: appOnlyEpisodes })}` : ""}.
                   </p>
                 </>
               ) : (
                 <>
-                  <a className="btn btn-primary btn-block" href="#download">
-                    Get the app for more shows
-                  </a>
-                  <p className="watch-cta-note">Every episode of this show is free here. The full library lives in the app.</p>
+                  <a className="btn btn-primary btn-block" href="#download">{t("Get the app for more shows")}</a>
+                  <p className="watch-cta-note">{t("Every episode of this show is free here. The full library lives in the app.")}</p>
                 </>
               )}
-              <a className="text-link" href="#download">
-                View all episodes in the app →
-              </a>
+              <a className="text-link" href="#download">{t("View all episodes in the app →")}</a>
             </div>
           </aside>
         </div>

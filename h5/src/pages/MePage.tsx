@@ -12,7 +12,7 @@ import {
 } from "../api";
 import { useAuth } from "../auth/AuthProvider";
 import type { Locale } from "../copy";
-import { t } from "../copy";
+import { LOCALES, dateLocale, t } from "../copy";
 import {
   IconBell,
   IconBookmark,
@@ -290,7 +290,7 @@ export function MePage({
             <i>
               {t(locale, user.membership.canceling ? "premium_ends_on" : "premium_active_until", {
                 date: user.membership.until
-                  ? new Date(user.membership.until).toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
+                  ? new Date(user.membership.until).toLocaleDateString(dateLocale(locale), {
                       month: "short",
                       day: "numeric",
                       year: "numeric",
@@ -840,7 +840,7 @@ function LedgerSheet({
 function formatWhen(value: string, locale: Locale): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString(locale === "zh" ? "zh-CN" : "en-US", {
+  return date.toLocaleString(dateLocale(locale), {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
@@ -963,20 +963,11 @@ function SettingsSheet({
           <div className="me-set-item">
             <span className="me-set-label">{t(locale, "me_language")}</span>
             <div className="me-seg">
-              <button
-                type="button"
-                className={locale === "en" ? "on" : ""}
-                onClick={() => onLocale("en")}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                className={locale === "zh" ? "on" : ""}
-                onClick={() => onLocale("zh")}
-              >
-                中文
-              </button>
+              {LOCALES.map(option => (
+                <button key={option.value} type="button" className={locale === option.value ? "on" : ""} onClick={() => onLocale(option.value)}>
+                  {option.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -987,11 +978,11 @@ function SettingsSheet({
         <div className="me-set-list">
           <div className="me-set-item">
             <span className="me-set-label">{t(locale, "me_set_version")}</span>
-            <span className="me-set-value">{brand.name} · Web App</span>
+            <span className="me-set-value">{brand.name} · {t(locale, "web_app")}</span>
           </div>
           {brand.contactHref && (
             <a className="me-set-item" href={brand.contactHref}>
-              <span className="me-set-label">{locale === "zh" ? "联系我们" : "Contact"}</span>
+              <span className="me-set-label">{t(locale, "contact")}</span>
               <span className="me-set-value">{brand.contactEmail}</span>
             </a>
           )}

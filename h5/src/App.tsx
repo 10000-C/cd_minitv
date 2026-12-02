@@ -64,7 +64,7 @@ function AppShell() {
     setLocale(next);
   };
 
-  const switchLocale = () => changeLocale(locale === "zh" ? "en" : "zh");
+  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
 
   const playing = dramaId != null;
 
@@ -81,7 +81,6 @@ function AppShell() {
             <h1>{t(locale, TABS.find((item) => item.id === tab)!.key)}</h1>
           )}
           <span style={{ flex: 1 }} />
-          <button className="icon-btn" onClick={switchLocale}>{locale === "zh" ? "EN" : "中"}</button>
           {!searching && (
             <button className="icon-btn search-btn" onClick={() => setSearching(true)} aria-label={t(locale, "search")}>
               <IconSearch />

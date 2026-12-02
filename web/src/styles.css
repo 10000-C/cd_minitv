@@ -37,7 +37,7 @@ body {
     radial-gradient(760px 420px at 4% 6%, rgba(var(--brand-rgb), 0.07), transparent 66%),
     var(--bg);
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -239,6 +239,13 @@ summary:focus-visible {
   line-height: 1.04;
   letter-spacing: -0.03em;
 }
+
+html:lang(zh) .hero h1 {
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+html:lang(zh) .hero h1 em { display: block; }
 
 .hero h1 em {
   font-style: normal;

@@ -1,3 +1,4 @@
+import { t } from "./copy";
 import { useEffect, useRef, useState } from "react";
 
 import { fetchMarketing, fetchPreviewCatalog, Marketing, Plan, PreviewDrama } from "./api";
@@ -7,6 +8,7 @@ import { parseRoute, Route, scrollToRoute } from "./routes";
 import { PosterImage, formatPlays } from "./ui";
 import WatchPage from "./watch";
 import { brand } from "./brand";
+import { useWebsiteLocale } from "./locale";
 
 type FeatureIcon = "swipe" | "coins" | "diamond";
 
@@ -142,49 +144,35 @@ function HomePage() {
       <section id="home" className="hero">
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">Vertical drama · New episodes daily</span>
-            <h1>
-              Vertical dramas, <em>one swipe away.</em>
+            <span className="eyebrow">{t("Vertical drama · New episodes daily")}</span>
+            <h1>{t("Vertical dramas,")}<em>{t("one swipe away.")}</em>
             </h1>
-            <p className="lede">
-              Free episodes play right here on the web. Unlock the rest — and the whole
-              library — in the app.
-            </p>
+            <p className="lede">{t("Free episodes play right here on the web. Unlock the rest — and the whole library — in the app.")}</p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#preview">
-                Watch free episodes
-              </a>
-              <a className="btn btn-ghost" href="#download">
-                Download App
-              </a>
-              <a className="btn btn-ghost" href="#premium">
-                See plans
-              </a>
+              <a className="btn btn-primary" href="#preview">{t("Watch free episodes")}</a>
+              <a className="btn btn-ghost" href="#download">{t("Download App")}</a>
+              <a className="btn btn-ghost" href="#premium">{t("See plans")}</a>
             </div>
-            <p className="hero-web-link">
-              Prefer the browser?{" "}
-              <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer">
-                Open the web app ↗
-              </a>
+            <p className="hero-web-link">{t("Prefer the browser?")}{" "}
+              <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer">{t("Open the web app ↗")}</a>
             </p>
             {stats.length > 0 && (
               <ul className="hero-meta">
                 {rating && (
                   <li>
                     <strong>★★★★★</strong>
-                    {rating.value} average rating
-                  </li>
+                    {rating.value}{t("average rating")}</li>
                 )}
-                {downloads && <li>{downloads.value} downloads worldwide</li>}
+                {downloads && <li>{downloads.value}{t(" downloads worldwide")}</li>}
               </ul>
             )}
           </div>
           <div className="hero-art">
             <div className="phone">
-              <img src={brand.heroImageUrl} alt={`${brand.name} app preview`} />
+              <img src={brand.heroImageUrl} alt={`${brand.name} ${t("App preview")}`} />
             </div>
-            {rating && <div className="chip chip-top">★ {rating.value} rating</div>}
-            {downloads && <div className="chip chip-bottom">{downloads.value} downloads</div>}
+            {rating && <div className="chip chip-top">★ {rating.value}{t(" rating")}</div>}
+            {downloads && <div className="chip chip-bottom">{downloads.value}{t(" downloads")}</div>}
           </div>
         </div>
       </section>
@@ -202,16 +190,14 @@ function HomePage() {
               : stats.map((stat) => (
                   <div className="stat" key={stat.label}>
                     <div className="stat-value">{stat.value}</div>
-                    <div className="stat-label">{stat.label}</div>
+                    <div className="stat-label">{t(stat.label)}</div>
                   </div>
                 ))}
           </div>
           {error && (
             <div className="error-banner">
-              <span>{error}</span>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={load}>
-                Retry
-              </button>
+              <span>{t(error)}</span>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={load}>{t("Retry")}</button>
             </div>
           )}
         </div>
@@ -221,11 +207,9 @@ function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Why watch here</span>
-              <h2>Built for the way you watch</h2>
-              <p className="section-sub">
-                Short, vertical, and always one swipe from the next episode.
-              </p>
+              <span className="eyebrow">{t("Why watch here")}</span>
+              <h2>{t("Built for the way you watch")}</h2>
+              <p className="section-sub">{t("Short, vertical, and always one swipe from the next episode.")}</p>
             </div>
           </div>
           <div className="feature-grid">
@@ -234,8 +218,8 @@ function HomePage() {
                 <span className="feature-icon">
                   <FeatureGlyph name={feature.icon} />
                 </span>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
+                <h3>{t(feature.title)}</h3>
+                <p>{t(feature.body)}</p>
               </article>
             ))}
           </div>
@@ -246,13 +230,11 @@ function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Shows</span>
-              <h2>Trending now</h2>
-              <p className="section-sub">The dramas our viewers keep coming back to.</p>
+              <span className="eyebrow">{t("Shows")}</span>
+              <h2>{t("Trending now")}</h2>
+              <p className="section-sub">{t("The dramas our viewers keep coming back to.")}</p>
             </div>
-            <a className="text-link" href="#download">
-              Watch in the app →
-            </a>
+            <a className="text-link" href="#download">{t("Watch in the app →")}</a>
           </div>
           <div className="poster-grid">
             {loading
@@ -266,17 +248,17 @@ function HomePage() {
                   <a className="poster" key={drama.id} href="#download">
                     <span className="poster-frame">
                       <PosterImage src={drama.cover_url} alt={`${drama.title} cover`} />
-                      <span className="poster-overlay">Open in app</span>
+                      <span className="poster-overlay">{t("Open in app")}</span>
                     </span>
                     <span className="poster-title">{drama.title}</span>
                     {drama.play_count > 0 && (
-                      <span className="poster-meta">{formatPlays(drama.play_count)} plays</span>
+                      <span className="poster-meta">{formatPlays(drama.play_count)}{t(" plays")}</span>
                     )}
                   </a>
                 ))}
           </div>
           {!loading && !error && trending.length === 0 && (
-            <p className="empty-state">No published dramas yet. Check back after the next release.</p>
+            <p className="empty-state">{t("No published dramas yet. Check back after the next release.")}</p>
           )}
         </div>
       </section>
@@ -286,16 +268,11 @@ function HomePage() {
           <div className="shell">
             <div className="section-head">
               <div>
-                <span className="eyebrow">Free Preview</span>
-                <h2>Watch free episodes online</h2>
-                <p className="section-sub">
-                  The first episodes of our shows stream free in your browser — no app
-                  needed. Paid episodes unlock in the app.
-                </p>
+                <span className="eyebrow">{t("Free Preview")}</span>
+                <h2>{t("Watch free episodes online")}</h2>
+                <p className="section-sub">{t("The first episodes of our shows stream free in your browser — no app needed. Paid episodes unlock in the app.")}</p>
               </div>
-              <a className="text-link" href="#preview">
-                Open the free preview →
-              </a>
+              <a className="text-link" href="#preview">{t("Open the free preview →")}</a>
             </div>
             <div className="poster-grid">
               {teaser.map((drama) => (
@@ -303,12 +280,11 @@ function HomePage() {
                   <span className="poster-frame">
                     <PosterImage src={drama.cover_url} alt={`${drama.title} cover`} />
                     <span className="preview-badge preview-badge-compact">
-                      {drama.free_playable_count} free
-                    </span>
-                    <span className="poster-overlay">Watch free</span>
+                      {drama.free_playable_count}{t("free")}</span>
+                    <span className="poster-overlay">{t("Watch free")}</span>
                   </span>
                   <span className="poster-title">{drama.title}</span>
-                  <span className="poster-meta">Free episodes on the web</span>
+                  <span className="poster-meta">{t("Free episodes on the web")}</span>
                 </a>
               ))}
             </div>
@@ -321,8 +297,8 @@ function HomePage() {
           <div className="shell">
             <div className="section-head">
               <div>
-                <span className="eyebrow">Loved by viewers</span>
-                <h2>What people say</h2>
+                <span className="eyebrow">{t("Loved by viewers")}</span>
+                <h2>{t("What people say")}</h2>
               </div>
             </div>
             <div className="quote-grid">
@@ -344,12 +320,9 @@ function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Premium</span>
-              <h2>Pick how you unlock</h2>
-              <p className="section-sub">
-                Same three plans everywhere. Subscribe on the web with a card (secure
-                checkout by Stripe) or in the app through the App Store or Google Play.
-              </p>
+              <span className="eyebrow">{t("Premium")}</span>
+              <h2>{t("Pick how you unlock")}</h2>
+              <p className="section-sub">{t("Same three plans everywhere. Subscribe on the web with a card (secure checkout by Stripe) or in the app through the App Store or Google Play.")}</p>
             </div>
           </div>
           <div className="plan-grid">
@@ -366,15 +339,15 @@ function HomePage() {
                     className={plan.benefits?.best ? "plan best" : "plan"}
                     key={plan.code}
                   >
-                    {plan.benefits?.best && <span className="plan-badge">Most popular</span>}
-                    <h3 className="plan-name">{plan.name_en}</h3>
+                    {plan.benefits?.best && <span className="plan-badge">{t("Most popular")}</span>}
+                    <h3 className="plan-name">{t(plan.name_en)}</h3>
                     <p className="plan-price">
                       <strong>${(plan.price_cents / 100).toFixed(2)}</strong>
-                      <span>/ {planUnit[plan.code] ?? "period"}</span>
+                      <span>/ {t(planUnit[plan.code] ?? "period")}</span>
                     </p>
                     <ul className="plan-benefits">
                       {(plan.benefits?.items ?? []).map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>{t(item)}</li>
                       ))}
                     </ul>
                     <a
@@ -384,9 +357,7 @@ function HomePage() {
                           : "btn btn-ghost btn-block plan-cta"
                       }
                       href={WEB_APP_URL}
-                    >
-                      Subscribe on the web
-                    </a>
+                    >{t("Subscribe on the web")}</a>
                   </article>
                 ))}
           </div>
@@ -397,15 +368,15 @@ function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <span className="eyebrow">FAQ</span>
-              <h2>Good to know</h2>
+              <span className="eyebrow">{t("FAQ")}</span>
+              <h2>{t("Good to know")}</h2>
             </div>
           </div>
           <div className="faq-list">
             {faqs.map((faq) => (
               <details className="faq-item" key={faq.q}>
-                <summary>{faq.q}</summary>
-                <p>{faq.a}</p>
+                <summary>{t(faq.q)}</summary>
+                <p>{t(faq.a)}</p>
               </details>
             ))}
           </div>
@@ -416,12 +387,12 @@ function HomePage() {
         <div className="shell">
           <div className="download-card">
             <div className="download-copy">
-              <span className="eyebrow">Download</span>
-              <h2>Watch on your phone</h2>
+              <span className="eyebrow">{t("Download")}</span>
+              <h2>{t("Watch on your phone")}</h2>
               <p>
                 {brand.androidApkUrl || brand.iosAppUrl || brand.googlePlayUrl
-                  ? "Get the app using the links below, or keep watching in your browser."
-                  : "App download links will be added after branding is configured. For now, free previews and the web app work right here in your browser."}
+                  ? t("Get the app using the links below, or keep watching in your browser.")
+                  : t("App download links will be added after branding is configured. For now, free previews and the web app work right here in your browser.")}
               </p>
               <div className="store-buttons">
                 <button
@@ -429,7 +400,7 @@ function HomePage() {
                   type="button"
                   disabled={!brand.androidApkUrl}
                   onClick={() => { if (brand.androidApkUrl) window.location.assign(brand.androidApkUrl); }}
-                  title={brand.androidApkUrl ? "Download the Android app" : "A new app download has not been configured"}
+                  title={brand.androidApkUrl ? t("Download the Android app") : t("A new app download has not been configured")}
                 >
                   <svg className="icon-stroke" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3.6v10.4" />
@@ -437,8 +408,8 @@ function HomePage() {
                     <path d="M4.6 17.3v1.3a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-1.3" />
                   </svg>
                   <span>
-                    <small>Android</small>
-                    <strong>{brand.androidApkUrl ? "Download APK" : "Download not configured"}</strong>
+                    <small>{t("Android")}</small>
+                    <strong>{brand.androidApkUrl ? t("Download APK") : t("Download not configured")}</strong>
                   </span>
                 </button>
                 <a
@@ -453,13 +424,13 @@ function HomePage() {
                     <path d="M12 3.6c2.4 2.5 2.4 14.4 0 16.8M12 3.6c-2.4 2.5-2.4 14.4 0 16.8" />
                   </svg>
                   <span>
-                    <small>No download needed</small>
-                    <strong>Watch Online</strong>
+                    <small>{t("No download needed")}</small>
+                    <strong>{t("Watch Online")}</strong>
                   </span>
                 </a>
               </div>
               <p className="apk-hint">
-                {brand.androidApkUrl ? "The first install may ask you to allow app installs from your browser." : "New app download details will be added after branding is configured."}
+                {brand.androidApkUrl ? t("The first install may ask you to allow app installs from your browser.") : t("New app download details will be added after branding is configured.")}
               </p>
               <div className="store-buttons store-buttons-soon">
                 <button
@@ -468,15 +439,15 @@ function HomePage() {
                   onClick={() =>
                     brand.iosAppUrl
                       ? window.open(brand.iosAppUrl, "_blank", "noopener,noreferrer")
-                      : showStoreNotice("The iOS app is coming soon — watch online in your browser for now.")
+                      : showStoreNotice(t("The iOS app is coming soon — watch online in your browser for now."))
                   }
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                   </svg>
                   <span>
-                    <small>{brand.iosAppUrl ? "Download on" : "Coming soon"}</small>
-                    <strong>App Store</strong>
+                    <small>{brand.iosAppUrl ? t("Download on") : t("Coming soon")}</small>
+                    <strong>{t("App Store")}</strong>
                   </span>
                 </button>
                 <button
@@ -485,29 +456,29 @@ function HomePage() {
                   onClick={() =>
                     brand.googlePlayUrl
                       ? window.open(brand.googlePlayUrl, "_blank", "noopener,noreferrer")
-                      : showStoreNotice("Google Play is not configured yet. Watch online in your browser for now.")
+                      : showStoreNotice(t("Google Play is not configured yet. Watch online in your browser for now."))
                   }
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3.61 1.81 13.79 12 3.61 22.19a1 1 0 0 1-.61-.92V2.73a1 1 0 0 1 .61-.92zM14.5 12.7l2.3 2.3-10.94 6.34 8.64-8.64zm3.2-3.2 2.8 1.63a1 1 0 0 1 0 1.73l-2.8 1.63-2.5-2.49 2.5-2.5zM5.95 3.06l10.94 6.33-2.3 2.3-8.64-8.63z" />
                   </svg>
                   <span>
-                    <small>{brand.googlePlayUrl ? "Get it on" : "Coming soon"}</small>
-                    <strong>Google Play</strong>
+                    <small>{brand.googlePlayUrl ? t("Get it on") : t("Coming soon")}</small>
+                    <strong>{t("Google Play")}</strong>
                   </span>
                 </button>
               </div>
               {storeNotice && (
                 <p className="store-note" role="status" aria-live="polite">
-                  {storeNotice}
+                  {t(storeNotice)}
                 </p>
               )}
             </div>
             <div className="qr-block">
               <div className="qr-tile">
-                <img src={brand.qrImageUrl || brand.logoUrl} alt={brand.qrImageUrl ? `QR code for ${brand.name}` : "QR code pending configuration"} />
+                <img src={brand.qrImageUrl || brand.logoUrl} alt={brand.qrImageUrl ? `QR code for ${brand.name}` : t("QR code pending configuration")} />
               </div>
-              <p className="qr-caption">{brand.qrImageUrl ? "Scan to watch on the web" : "New QR code pending"}</p>
+              <p className="qr-caption">{brand.qrImageUrl ? t("Scan to watch on the web") : t("New QR code pending")}</p>
             </div>
           </div>
         </div>
@@ -517,6 +488,8 @@ function HomePage() {
 }
 
 export default function App() {
+  const { locale } = useWebsiteLocale();
+  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
   const [route, setRoute] = useState<Route>(() => parseRoute());
   const previousKind = useRef<Route["kind"] | null>(null);
 
