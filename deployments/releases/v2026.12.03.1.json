@@ -1,0 +1,23 @@
+{
+  "version": "v2026.12.03.1",
+  "target": "tv-product",
+  "status": "published",
+  "sha": "bcb91d01433b2faa4cf829ade38e66c6120b5445",
+  "short_sha": "bcb91d01",
+  "command": [
+    "bash",
+    "scripts/deploy_tv_product.sh"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-03T00:27:50+08:00",
+  "finished_at": "2026-12-03T00:28:55+08:00",
+  "operator": {
+    "user": "unknown",
+    "host": "b7f5150be5c8",
+    "pid": 1,
+    "agent_session": null,
+    "cwd": "/repo"
+  },
+  "note": "blushdeer.top and www; TLS pending. Only pre-existing unrelated PPT deletion is dirty; payload uses committed sources and checked build revision.",
+  "dirty": true
+}
