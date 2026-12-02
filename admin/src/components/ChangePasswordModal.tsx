@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Form, Input, Modal, Typography, message } from "antd";
-import { api, clearToken, errorText } from "../api";
+import { ROUTER_BASE, api, clearToken, errorText } from "../api";
 import { useMe } from "../me";
 
 /**
@@ -31,7 +31,7 @@ export function ChangePasswordModal({ open, onClose }: { open: boolean; onClose:
       });
       clearToken();
       message.success("密码已修改，请用新密码重新登录");
-      window.location.href = "/login";
+      window.location.href = `${ROUTER_BASE}/login`;
     } catch (e) {
       message.error(errorText(e));
     } finally {

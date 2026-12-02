@@ -5,6 +5,8 @@ const LOGOUT_REASON_KEY = "minitv_admin_logout_reason";
 /** Production builds set VITE_API_BASE; local Vite dev leaves it empty and uses the proxy. */
 export const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
 
+export const ROUTER_BASE = (import.meta.env.VITE_ADMIN_ROUTER_BASE || "").replace(/\/$/, "");
+
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }
@@ -68,12 +70,12 @@ export function forceReauth(reason = "expired"): void {
   }
   // Already on the login screen: clearing the token is all that is needed, and
   // the form must keep working (a failed login also answers 401).
-  if (window.location.pathname.startsWith("/login")) return;
+  if (window.location.pathname === `${ROUTER_BASE}/login`) return;
   if (reauthInFlight) return;
   reauthInFlight = true;
-  const here = `${window.location.pathname}${window.location.search}`;
+  const here = `${window.location.pathname.slice(ROUTER_BASE.length)}${window.location.search}`;
   const query = reason === "manual" ? "" : "expired=1&";
-  window.location.replace(`/login?${query}next=${encodeURIComponent(here)}`);
+  window.location.replace(`${ROUTER_BASE}/login?${query}next=${encodeURIComponent(here)}`);
 }
 
 export class ApiError extends Error {
