@@ -1,0 +1,26 @@
+{
+  "version": "v2026.12.03.6",
+  "target": "tv-product",
+  "status": "published",
+  "sha": "9160d36411e898f17a081045edcfb54f21dbfc21",
+  "short_sha": "9160d364",
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "git show HEAD:scripts/install_import_runtime.sh | ssh -o BatchMode=yes tv-product bash -s"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-03T11:52:13+08:00",
+  "finished_at": "2026-12-03T11:52:21+08:00",
+  "operator": {
+    "user": "unknown",
+    "host": "e09f334d341e",
+    "pid": 1,
+    "agent_session": null,
+    "cwd": "/repo"
+  },
+  "note": "为导入 worker 安装校验 SHA-256 的 Deno；仅从已提交文件部署，忽略既有 PPT 删除。",
+  "dirty": true
+}
