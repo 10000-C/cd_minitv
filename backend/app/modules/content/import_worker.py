@@ -1,7 +1,5 @@
 """Single-consumer, durable media import worker. Only job-owned spool files are removed."""
-import http.client
 import logging
-import os
 import secrets
 import shutil
 import time
@@ -21,19 +19,6 @@ from app.modules.ops.flow_router import apply_remote_video
 LOG = logging.getLogger('blushdeer.import')
 ROOT = Path('/var/lib/blushdeer-import')
 ERRORS = {'download':'下载失败：请检查来源是否可用、网络、字幕及 200 MiB 限制', 'allocate':'创建 Bunny 视频失败', 'upload':'视频上传失败', 'transcode':'转码或状态同步失败', 'cover':'封面上传失败', 'subtitle':'字幕上传失败', 'cleanup':'临时文件清理失败'}
-
-
-def put_video(guid, path):
-    library, key = os.environ['BUNNY_STREAM_LIBRARY_ID'], os.environ['BUNNY_STREAM_API_KEY']
-    conn = http.client.HTTPSConnection('video.bunnycdn.com', timeout=120)
-    try:
-        with path.open('rb') as stream:
-            conn.request('PUT', f'/library/{library}/videos/{guid}', body=stream,
-                         headers={'AccessKey':key,'Content-Length':str(path.stat().st_size),'Content-Type':'application/octet-stream'})
-            if conn.getresponse().status not in (200,201):
-                raise RuntimeError('Bunny rejected media upload')
-    finally:
-        conn.close()
 
 
 def step(db, j, root=ROOT):
@@ -63,11 +48,17 @@ def step(db, j, root=ROOT):
             j.video_id=created['video_id']
         j.stage='upload'
     elif j.stage == 'upload':
-        db.commit()
-        remote=bunny.stream_video(j.video_id)
-        if not remote.get('hasOriginal') and not remote.get('storageSize') and int(remote.get('status') or 0)<2:
-            put_video(j.video_id,video)
-        j.stage='transcode'
+        j.stage = 'confirm_upload'
+        db.commit()  # If the process dies during PUT, never replay it blindly.
+        bunny.stream_upload(j.video_id, video)
+        LOG.info('Bunny PUT acknowledged job=%s bytes=%s', j.id, video.stat().st_size)
+        j.stage = 'transcode'
+    elif j.stage == 'confirm_upload':
+        remote = bunny.stream_video(j.video_id)
+        if int(remote.get('status') or 0) in (2, 3, 4) and (remote.get('availableResolutions') or int(remote.get('length') or 0) > 0):
+            j.stage = 'transcode'
+        else:
+            j.error = '未确认 Bunny 上传回执，已保留源文件。核对远端接收情况后再处理；重试只查询，不重复上传。'
     elif j.stage == 'transcode':
         remote=bunny.stream_video(j.video_id)
         apply_remote_video(db,ep,remote)

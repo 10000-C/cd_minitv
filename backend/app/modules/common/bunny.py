@@ -40,6 +40,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import BinaryIO
 
 STREAM_API = "https://video.bunnycdn.com"
 STREAM_TUS_ENDPOINT = f"{STREAM_API}/tusupload"
@@ -72,7 +73,7 @@ def _http(
     url: str,
     *,
     headers: dict[str, str] | None = None,
-    data: bytes | None = None,
+    data: bytes | BinaryIO | None = None,
     timeout: int = 30,
 ) -> tuple[int, dict[str, str], bytes]:
     request = urllib.request.Request(url, method=method, headers=headers or {}, data=data)
@@ -129,20 +130,27 @@ def stream_upload(video_id: str, file_path: str | os.PathLike[str], *, timeout: 
     deliberately left to the caller: a dropped connection restarts the whole
     upload, so the import script records the GUID only after this call returns.
     """
-    data = Path(file_path).read_bytes()
-    status, _, body = _http(
-        "PUT",
-        f"{STREAM_API}/library/{_require('BUNNY_STREAM_LIBRARY_ID')}/videos/{video_id}",
-        headers={
-            "AccessKey": _require("BUNNY_STREAM_API_KEY"),
-            "Accept": "application/json",
-            "Content-Type": "application/octet-stream",
-        },
-        data=data,
-        timeout=timeout,
-    )
+    with Path(file_path).open("rb") as stream:
+        status, _, body = _http(
+            "PUT",
+            f"{STREAM_API}/library/{_require('BUNNY_STREAM_LIBRARY_ID')}/videos/{video_id}",
+            headers={
+                "AccessKey": _require("BUNNY_STREAM_API_KEY"),
+                "Accept": "application/json",
+                "Content-Type": "application/octet-stream",
+                "Content-Length": str(os.fstat(stream.fileno()).st_size),
+            },
+            data=stream,
+            timeout=timeout,
+        )
     if status not in (200, 201):
-        raise BunnyError(f"stream upload failed ({status}): {body[:200]!r}")
+        raise BunnyError(f"stream upload failed (HTTP {status})")
+    try:
+        receipt = json.loads(body)
+    except (ValueError, UnicodeError) as exc:
+        raise BunnyError("stream upload: missing JSON receipt") from exc
+    if not isinstance(receipt, dict) or receipt.get("success") is not True:
+        raise BunnyError("stream upload: missing positive Bunny receipt")
 
 
 def list_stream_videos(*, page_size: int = 1000, attempts: int = 3) -> dict[str, dict]:

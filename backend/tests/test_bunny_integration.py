@@ -149,6 +149,8 @@ def test_stream_upload_uses_direct_put_api(monkeypatch, tmp_path):
 
     def fake_http(method, url, **kwargs):
         seen.update({"method": method, "url": url, **kwargs})
+        seen["data"] = kwargs["data"].read()
+        assert kwargs["headers"]["Content-Length"] == str(len(seen["data"]))
         return 200, {}, b'{"success":true}'
 
     monkeypatch.setattr(bunny, "_http", fake_http)

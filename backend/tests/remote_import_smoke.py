@@ -39,10 +39,14 @@ assert client.post(url,json={'entries':[entry]}).json()=={'queued':0,'skipped':[
 
 def fixture_download(source,folder):
     (folder/'source.mp4').write_bytes(b'video');(folder/'source.jpg').write_bytes(b'cover');(folder/'source.zh-Hant.vtt').write_text('WEBVTT\n\n00:00.000 --> 00:01.000\n字幕\n')
-with tempfile.TemporaryDirectory() as tmp, factory() as db, patch.object(worker.source_media,'fetch',side_effect=fixture_download) as download, patch.object(worker.source_media,'dimensions',return_value=(320,480,3)), patch.object(worker.bunny,'create_stream_video',return_value='fixture-guid') as allocate, patch.object(worker.bunny,'tus_headers',return_value={}), patch.object(worker,'put_video') as upload, patch.object(worker.bunny,'stream_video',side_effect=[{'status':0},{'status':4,'length':3}]), patch.object(worker.bunny,'storage_upload') as store, patch.object(worker.bunny,'image_url',return_value='https://fixture.invalid/cover.jpg'):
+with tempfile.TemporaryDirectory() as tmp, factory() as db, patch.object(worker.source_media,'fetch',side_effect=fixture_download) as download, patch.object(worker.source_media,'dimensions',return_value=(320,480,3)), patch.object(worker.bunny,'create_stream_video',return_value='fixture-guid') as allocate, patch.object(worker.bunny,'tus_headers',return_value={}), patch.object(worker.bunny,'stream_upload') as upload, patch.object(worker.bunny,'stream_video',return_value={'status':0,'hasOriginal':True,'storageSize':0}), patch.object(worker.bunny,'storage_upload') as store, patch.object(worker.bunny,'image_url',return_value='https://fixture.invalid/cover.jpg'):
     root=Path(tmp); sentinel=root/'not-a-job';sentinel.write_text('preserve')
     j=db.scalar(select(ImportJob));folder=root/str(j.id)
     for expected in ['allocate','upload','transcode','cover','subtitle']:
+        if expected=='cover':
+            upload.assert_called_once_with('fixture-guid', folder/'source.mp4')
+            worker.bunny.stream_video.assert_not_called()
+            worker.bunny.stream_video.return_value={'status':4,'length':3}
         worker.step(db,j,root); assert j.stage==expected,(j.stage,expected)
     assert not (folder/'source.mp4').exists() and (folder/'source.zh-Hant.vtt').exists()
     store.side_effect=RuntimeError('fixture outage')

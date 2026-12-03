@@ -3,7 +3,7 @@ import { Alert, Button, Input, Modal, Space, Table, message } from 'antd';
 import { api, errorText } from '../api';
 
 type Job = { id: number; episode_id: number; number: number; source_id: string; stage: string; error: string; subtitle: string };
-const stages: Record<string,string> = { download:'等待或正在下载', allocate:'准备视频', upload:'上传至 Bunny', transcode:'等待转码', cover:'绑定封面', subtitle:'绑定中文字幕', cleanup:'清理临时文件', done:'导入完成' };
+const stages: Record<string,string> = { download:'等待或正在下载', allocate:'准备视频', upload:'准备上传至 Bunny', confirm_upload:'上传中或待确认回执', transcode:'等待转码', cover:'绑定封面', subtitle:'绑定中文字幕', cleanup:'清理临时文件', done:'导入完成' };
 
 export function EpisodeImports({ dramaId, refresh }: { dramaId: string; refresh: () => void }) {
   const [open,setOpen]=useState(false), [raw,setRaw]=useState(''), [jobs,setJobs]=useState<Job[]>([]), [busy,setBusy]=useState(false), [error,setError]=useState('');
