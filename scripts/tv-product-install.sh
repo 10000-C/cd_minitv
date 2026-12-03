@@ -27,6 +27,9 @@ p=Path(sys.argv[1]); pg,redis,admin=(secrets.token_hex(32) for _ in range(3))
 PY
   umask 022
 fi
+if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+  apt-get -q update; apt-get -qy install --no-install-recommends ffmpeg
+fi
 systemctl enable --now postgresql
 set -a; source "$conf/api.env"; set +a
 if ! runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='blushdeer'" | grep -qx 1; then
@@ -54,6 +57,17 @@ systemctl daemon-reload
 systemctl enable --now blushdeer-redis
 python3 -m venv "$base/venv"
 "$base/venv/bin/pip" --disable-pip-version-check -q install -r "$release/backend/requirements.txt"
+# Exercise the new release before migrating the live database. Only the freshly
+# created smoke database belongs to this run; never use the destructive pytest fixture.
+(
+  set -e
+  smoke="blushdeer_import_smoke_$(python3 -c 'import secrets; print(secrets.token_hex(8))')"
+  runuser -u postgres -- createdb -O blushdeer "$smoke"
+  trap 'runuser -u postgres -- dropdb "$smoke"' EXIT
+  export DATABASE_URL="${DATABASE_URL%/*}/$smoke" ALEMBIC_DATABASE_URL="${DATABASE_URL%/*}/$smoke" BUNNY_MODE=real
+  cd "$release/backend"; "$base/venv/bin/alembic" upgrade head
+  "$base/venv/bin/python" tests/remote_import_smoke.py
+)
 (cd "$release/backend"; "$base/venv/bin/alembic" upgrade head; if [[ -f $conf/initial-admin-password ]]; then export SEED_ADMIN_PASSWORD="$(<"$conf/initial-admin-password")"; fi; "$base/venv/bin/python" -m app.seed_admin)
 ln -sfn "$release" "$base/current.new"; mv -Tf "$base/current.new" "$base/current"
 cat >/etc/systemd/system/blushdeer-api.service <<'UNIT'
@@ -75,7 +89,33 @@ ProtectHome=yes
 [Install]
 WantedBy=multi-user.target
 UNIT
+cat >/etc/systemd/system/blushdeer-import.service <<'UNIT'
+[Unit]
+Description=blushdeer media import worker
+After=postgresql.service network-online.target
+[Service]
+User=blushdeer
+Group=blushdeer
+WorkingDirectory=/opt/blushdeer/current/backend
+EnvironmentFile=/etc/blushdeer/api.env
+ExecStart=/opt/blushdeer/venv/bin/python -m app.modules.content.import_worker
+Restart=always
+RestartSec=5
+StateDirectory=blushdeer-import
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+MemoryMax=1G
+TasksMax=64
+LimitFSIZE=512M
+[Install]
+WantedBy=multi-user.target
+UNIT
 systemctl daemon-reload; systemctl enable blushdeer-api; systemctl restart blushdeer-api
+systemctl enable blushdeer-import; systemctl restart blushdeer-import
 curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18110/health
 site=/etc/nginx/sites-available/blushdeer
 install -m 644 "$release/scripts/blushdeer-locations.conf" "$conf/locations.conf"

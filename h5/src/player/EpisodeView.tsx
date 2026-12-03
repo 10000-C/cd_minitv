@@ -37,6 +37,7 @@ export function EpisodeView({
   const handleRef = useRef<PlayerHandle | null>(null);
   const [paused, setPaused] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [subtitle, setSubtitle] = useState("");
   const [failed, setFailed] = useState(false);
   const onFinishedRef = useRef(onFinished);
   onFinishedRef.current = onFinished;
@@ -44,6 +45,7 @@ export function EpisodeView({
   onQualitiesChangeRef.current = onQualitiesChange;
 
   useEffect(() => {
+    setSubtitle("");
     if (!active || !playable) return;
     const video = videoRef.current;
     if (!video) return;
@@ -77,6 +79,7 @@ export function EpisodeView({
           if (!cancelled && auth.allowed === false) setFailed(true);
           return;
         }
+        setSubtitle(auth.subtitle?.url || "");
         handle = attachHls(video, auth.url, (levels) => {
           onQualitiesChangeRef.current?.(levels);
         });
@@ -149,7 +152,7 @@ export function EpisodeView({
 
   return (
     <>
-      <video ref={videoRef} playsInline onClick={toggle} />
+      <video ref={videoRef} crossOrigin="anonymous" playsInline onClick={toggle}>{subtitle && active && <track kind="subtitles" srcLang="zh" label="中文" src={subtitle} default />}</video>
       {failed && <div className="lock">Could not play</div>}
       {paused && playable && (
         <button

@@ -40,6 +40,7 @@ import {
   waitForTranscode,
 } from "./episodeUpload";
 import type { UploadSession, VideoMeta } from "./episodeUpload";
+import { EpisodeImports } from "./EpisodeImports";
 import { batchQueue } from "./batchUpload";
 import { BatchUploadButton, BatchUploadModal, BatchUploadPill } from "./BatchUploadPanel";
 
@@ -821,6 +822,7 @@ export default function EpisodesPanel({ dramaId }: { dramaId: string }) {
             上传新分集
           </Button>
         )}
+        {canWrite && <EpisodeImports dramaId={dramaId} refresh={load} />}
         {canWrite && <BatchUploadButton onClick={() => setBatchOpen(true)} />}
         <Select
           allowClear

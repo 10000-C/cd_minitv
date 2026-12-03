@@ -365,7 +365,7 @@ export default function WatchPage({ dramaId }: { dramaId: number }) {
             <div className="watch-frame">
               {auth?.url ? (
                 <>
-                  <video ref={videoRef} className="watch-video" controls playsInline />
+                  <video ref={videoRef} className="watch-video" crossOrigin="anonymous" controls playsInline>{auth.subtitle?.url && <track kind="subtitles" srcLang="zh" label="中文" src={auth.subtitle.url} default />}</video>
                   {needsTap && (
                     <button
                       type="button"

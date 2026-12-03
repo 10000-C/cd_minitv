@@ -60,6 +60,7 @@ export type PreviewDramaDetail = {
 };
 
 export type PlaybackAuth = {
+  subtitle?: { url: string } | null;
   allowed: boolean;
   url?: string;
   expires_at?: number;

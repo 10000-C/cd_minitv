@@ -182,6 +182,7 @@ export interface PlayPayload {
 }
 
 export interface PlaybackAuth {
+  subtitle?: { url: string } | null;
   allowed: boolean;
   reason?: string;
   url?: string;

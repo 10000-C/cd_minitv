@@ -89,6 +89,8 @@ def _register_routers() -> None:
     from app.modules.public_flow import router as public_flow_router
     from app.modules.recommend.router import router as feed_router
 
+    from app.modules.content.import_jobs import router as import_router
+    app.include_router(import_router)
     app.include_router(admin_router)
     app.include_router(admin_api_key_router)
     app.include_router(admin_flow_router)
