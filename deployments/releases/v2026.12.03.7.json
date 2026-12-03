@@ -1,0 +1,23 @@
+{
+  "version": "v2026.12.03.7",
+  "target": "tv-product",
+  "status": "published",
+  "sha": "3254c01b89bd905074502ed4d0e6b125fe3909f8",
+  "short_sha": "3254c01b",
+  "command": [
+    "bash",
+    "scripts/deploy_tv_product.sh"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-03T13:37:49+08:00",
+  "finished_at": "2026-12-03T13:39:02+08:00",
+  "operator": {
+    "user": "unknown",
+    "host": "4a78f80ff3ed",
+    "pid": 1,
+    "agent_session": null,
+    "cwd": "/repo"
+  },
+  "note": "修复首次上传必须取得回执，远端隔离库验收；无关 PPT 删除不发布，仅用提交源码。",
+  "dirty": true
+}
