@@ -1,0 +1,23 @@
+{
+  "version": "v2026.12.03.5",
+  "target": "tv-product",
+  "status": "published",
+  "sha": "f22f70f4c027b761944c6b526ea1a0a40837f542",
+  "short_sha": "f22f70f4",
+  "command": [
+    "bash",
+    "scripts/deploy_tv_product.sh"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-03T11:30:36+08:00",
+  "finished_at": "2026-12-03T11:33:25+08:00",
+  "operator": {
+    "user": "unknown",
+    "host": "12d02fe7ac61",
+    "pid": 1,
+    "agent_session": null,
+    "cwd": "/repo"
+  },
+  "note": "运营链接导入；上线前仅在远端独立临时数据库验证。原有无关 PPT 删除不进入发布包，所有源文件来自提交。",
+  "dirty": true
+}
